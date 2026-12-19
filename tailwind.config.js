@@ -6,6 +6,14 @@ export default {
     "./config/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    screens: {
+      xs: '480px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         // Toran Telugu Core Authentic Palette
@@ -21,6 +29,7 @@ export default {
           800: '#5A1C25',
           900: '#48171E',
           royal: '#5A1827',
+          rich: '#6D1926',
           deep: '#2A0B0E',
           temple: '#7B1F2B',
           night: '#190507',
@@ -92,6 +101,7 @@ export default {
         sans: ['"Karla"', '"Outfit"', 'sans-serif'],
       },
       boxShadow: {
+        'xs': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
         'luxury': '0 20px 40px -15px rgba(201, 146, 47, 0.22), 0 0 25px 0 rgba(201, 146, 47, 0.12)',
         'luxury-hover': '0 25px 50px -12px rgba(201, 146, 47, 0.35), 0 0 35px 0 rgba(201, 146, 47, 0.22)',
         'temple': '0 15px 35px -5px rgba(42, 11, 14, 0.6), 0 0 25px rgba(201, 146, 47, 0.15)',
@@ -101,10 +111,14 @@ export default {
         'gold-gradient': 'linear-gradient(135deg, #F5DEB3 0%, #C9922F 50%, #7D5117 100%)',
         'gold-shimmer': 'linear-gradient(90deg, #C9922F 0%, #FFF3D1 50%, #C9922F 100%)',
         'brass-gradient': 'linear-gradient(135deg, #FFCF5C 0%, #C9922F 50%, #7D5117 100%)',
-        'maroon-temple': 'linear-gradient(180deg, #3B0F15 0%, #2A0B0E 50%, #190507 100%)',
-        'paper-parchment': 'linear-gradient(180deg, #FFFDF9 0%, #FFF6D8 100%)',
+        'maroon-temple-gradient': 'linear-gradient(180deg, #3B0F15 0%, #2A0B0E 50%, #190507 100%)',
+        'paper-parchment-gradient': 'linear-gradient(180deg, #FFFDF9 0%, #FFF6D8 100%)',
       },
       keyframes: {
+        'fade-in': {
+          '0%': { opacity: '0', transform: 'translateY(6px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
         'petal-fall': {
           '0%': { opacity: '0', transform: 'translateY(-10vh) rotate(0deg)' },
           '15%': { opacity: '0.85' },
@@ -131,6 +145,7 @@ export default {
         },
       },
       animation: {
+        'fade-in': 'fade-in 0.3s ease-out forwards',
         'petal-fall': 'petal-fall 9s linear infinite',
         'spark-rise': 'spark-rise 4.5s ease-in-out infinite',
         'lamp-flicker': 'lamp-flicker 3s ease-in-out infinite',

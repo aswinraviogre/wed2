@@ -16,6 +16,7 @@ import { Footer } from '../components/Footer';
 
 export default function HomePage() {
   const [preselectedEventId, setPreselectedEventId] = useState(null);
+  const [preselectNonce, setPreselectNonce] = useState(0);
   const [successSubmissionData, setSuccessSubmissionData] = useState(null);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [isGopuramOpen, setIsGopuramOpen] = useState(true);
@@ -34,6 +35,7 @@ export default function HomePage() {
 
   const handlePreselectEvent = (eventId) => {
     setPreselectedEventId(eventId);
+    setPreselectNonce((n) => n + 1);
   };
 
   const handleRsvpSuccess = (submissionData) => {
@@ -93,6 +95,7 @@ export default function HomePage() {
         {/* 8. Pure Frontend Multi-Event RSVP Form */}
         <RsvpForm
           preselectedEventId={preselectedEventId}
+          preselectNonce={preselectNonce}
           onSuccessSubmission={handleRsvpSuccess}
         />
       </main>

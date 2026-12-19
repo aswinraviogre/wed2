@@ -46,7 +46,7 @@ export function Hero() {
 
         {/* Couple's Names */}
         <div className="my-2 sm:my-4 flex flex-col items-center max-w-full px-2">
-          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-tight text-center text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF0] via-[#FFD77D] to-[#D49E35] filter drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)] drop-shadow-[0_0_24px_rgba(201,146,47,0.45)]">
+          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-tight text-center text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF0] via-[#FFD77D] to-[#D49E35] [filter:drop-shadow(0_4px_18px_rgba(0,0,0,0.95))_drop-shadow(0_0_24px_rgba(201,146,47,0.45))]">
             {couple.groomFull || couple.groom}
           </h1>
           <div className="flex items-center justify-center my-1 sm:my-2">
@@ -54,9 +54,9 @@ export function Hero() {
             <span className="font-pinyon text-3xl sm:text-4xl md:text-5xl text-[#FFD77D] filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] font-normal">
               &amp;
             </span>
-            <span className="w-10 sm:w-20 h-[1.5px] bg-gradient-to-l from-transparent via-brass-glow to-brass ml-3 sm:mr-4" />
+            <span className="w-10 sm:w-20 h-[1.5px] bg-gradient-to-l from-transparent via-brass-glow to-brass ml-3 sm:ml-4" />
           </div>
-          <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-tight text-center text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF0] via-[#FFD77D] to-[#D49E35] filter drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)] drop-shadow-[0_0_24px_rgba(201,146,47,0.45)]">
+          <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-tight text-center text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF0] via-[#FFD77D] to-[#D49E35] [filter:drop-shadow(0_4px_18px_rgba(0,0,0,0.95))_drop-shadow(0_0_24px_rgba(201,146,47,0.45))]">
             {couple.brideFull || couple.bride}
           </h2>
         </div>
@@ -74,7 +74,7 @@ export function Hero() {
           </div>
           <div className="inline-flex items-center space-x-2 bg-[#1C0508]/85 px-5 py-2.5 rounded-full border border-brass/55 shadow-[0_4px_16px_rgba(0,0,0,0.6)] backdrop-blur-md">
             <MapPin className="w-4 h-4 text-brass" />
-            <span className="tracking-wide">Royal Albert's Palace, Fords, NJ</span>
+            <span className="tracking-wide">{couple.venueSummary}</span>
           </div>
         </div>
 

@@ -68,7 +68,7 @@ export function Countdown() {
           The Celebrations Have Begun!
         </h3>
         <p className="text-ink text-base">
-          Satish &amp; Alekhya are getting married today! Wishing them a lifetime of love and blessings.
+          {weddingConfig.couple.fullName} are getting married today! Wishing them a lifetime of love and blessings.
         </p>
       </div>
     );
@@ -84,11 +84,11 @@ export function Countdown() {
         </span>
       </div>
 
-      <div className="grid grid-cols-4 gap-2.5 sm:gap-4">
+      <div className="grid grid-cols-4 gap-2 xs:gap-2.5 sm:gap-4">
         {timeUnits.map((unit) => (
           <div
             key={unit.label}
-            className="group relative bg-[#1C0508]/90 backdrop-blur-md border border-brass/55 rounded-2xl p-3 sm:p-5 text-center shadow-[0_12px_28px_rgba(0,0,0,0.65)] hover:border-brass hover:shadow-[0_15px_35px_rgba(201,146,47,0.25)] transition-all duration-300"
+            className="group relative bg-[#1C0508]/90 backdrop-blur-md border border-brass/55 rounded-2xl p-2.5 sm:p-5 text-center shadow-[0_12px_28px_rgba(0,0,0,0.65)] hover:border-brass hover:shadow-[0_15px_35px_rgba(201,146,47,0.25)] transition-all duration-300"
           >
             {/* Corner brass accents */}
             <div className="absolute top-1.5 left-1.5 w-2 h-2 border-t border-l border-brass/60" />
@@ -96,7 +96,7 @@ export function Countdown() {
             <div className="absolute bottom-1.5 left-1.5 w-2 h-2 border-b border-l border-brass/60" />
             <div className="absolute bottom-1.5 right-1.5 w-2 h-2 border-b border-r border-brass/60" />
 
-            <div className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-brass-glow tracking-tight group-hover:text-[#FFE394] transition-colors drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+            <div className="font-serif tabular-nums text-xl xs:text-2xl sm:text-4xl md:text-5xl font-bold text-brass-glow tracking-tight group-hover:text-[#FFE394] transition-colors drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
               {String(unit.value).padStart(2, '0')}
             </div>
             <div className="text-[10px] sm:text-xs uppercase tracking-widest text-[#FFF6D8]/85 font-medium mt-1">
@@ -108,7 +108,7 @@ export function Countdown() {
 
       <div className="text-center mt-3">
         <span className="text-[11px] text-brass-soft/80 italic tracking-wide">
-          December 23, 2026 • 9:30 AM Eastern Time (America/New_York)
+          {weddingConfig.countdown.dateFormatted} ({weddingConfig.timezone.name})
         </span>
       </div>
     </div>

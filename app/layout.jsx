@@ -18,6 +18,7 @@ export const metadata = {
     'Wedding Invitation',
     "Royal Albert's Palace",
     'Fords',
+    'Somerset',
     'Avenel',
     'New Jersey',
     'Mehandi',

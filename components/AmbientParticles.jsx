@@ -14,14 +14,18 @@ export function AmbientParticles() {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     let animationFrameId;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      if (nextWidth === width && Math.abs(nextHeight - height) < 120) return;
+      width = canvas.width = nextWidth;
+      height = canvas.height = nextHeight;
     };
     window.addEventListener('resize', handleResize);
 

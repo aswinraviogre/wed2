@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 
-export function RsvpForm({ preselectedEventId, onSuccessSubmission }) {
+export function RsvpForm({ preselectedEventId, preselectNonce, onSuccessSubmission }) {
   const { events } = weddingConfig;
 
   // Form State
@@ -54,7 +54,7 @@ export function RsvpForm({ preselectedEventId, onSuccessSubmission }) {
         return next;
       });
     }
-  }, [preselectedEventId]);
+  }, [preselectedEventId, preselectNonce]);
 
   // Event Checkbox Toggle
   const toggleEvent = (eventId) => {
@@ -212,9 +212,9 @@ export function RsvpForm({ preselectedEventId, onSuccessSubmission }) {
 
           {/* Section 1: Attendance Decision */}
           <div className="mb-10 text-center">
-            <label className="block font-serif text-2xl sm:text-3xl font-bold text-maroon-deep mb-2">
+            <h3 className="block font-serif text-2xl sm:text-3xl font-bold text-maroon-deep mb-2">
               Will you be joining us for the celebrations?
-            </label>
+            </h3>
             <p className="text-xs uppercase tracking-widest text-maroon-temple font-semibold mb-6">
               Please choose your response
             </p>
@@ -643,7 +643,7 @@ export function RsvpForm({ preselectedEventId, onSuccessSubmission }) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`w-full sm:w-auto min-w-[320px] px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-temple cursor-pointer ${
+              className={`w-full sm:w-auto sm:min-w-[320px] px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-temple cursor-pointer ${
                 isSubmitting
                   ? 'bg-stone-300 text-stone-500 cursor-not-allowed'
                   : 'bg-gradient-to-r from-maroon-deep via-maroon-temple to-maroon-deep hover:from-maroon-night hover:via-maroon-deep hover:to-maroon-night text-paper hover:shadow-[0_15px_35px_rgba(90,24,39,0.4)] border border-brass/50 transform hover:-translate-y-0.5'

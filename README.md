@@ -14,9 +14,9 @@ A luxurious, traditional Indian wedding invitation website and multi-event RSVP 
 
 ## Schedule of Events
 1. **1st Event: Mehandi** — Monday - Dec 21, 2026 @ 6:00 PM (216 Peach St, Avenel, NJ 07001)
-2. **2nd Event: Haldi** — Tuesday - Dec 22, 2026 @ 10:00 AM (216 Peach St, Avenel, NJ 07001)
-3. **3rd Event: Bride** — Tuesday - Dec 22, 2026 @ 5:00 PM (216 Peach St, Avenel, NJ 07001)
-4. **4th Event: Groom** — Tuesday - Dec 22, 2026 @ 6:00 PM (216 Peach St, Avenel, NJ 07001)
+2. **2nd Event: Haldi** — Tuesday - Dec 22, 2026 @ 10:00 AM (The Club House, 29 Pasture Trail, Somerset, NJ 08873)
+3. **3rd Event: Bride** — Tuesday - Dec 22, 2026 @ 5:00 PM (The Club House, 29 Pasture Trail, Somerset, NJ 08873)
+4. **4th Event: Groom** — Tuesday - Dec 22, 2026 @ 6:00 PM (The Club House, 29 Pasture Trail, Somerset, NJ 08873)
 5. **5th Event: Wedding** — Wednesday - Dec 23, 2026 @ 9:30 AM (Royal Albert's Palace, Fords, NJ 08863)
 6. **6th Event: Reception** — Wednesday - Dec 23, 2026 @ 7:00 PM (Royal Albert's Palace, Fords, NJ 08863)
 
@@ -26,7 +26,7 @@ A luxurious, traditional Indian wedding invitation website and multi-event RSVP 
 - **Live Countdown**: Timezone-aware countdown targeting the sacred Muhurtham (Eastern Time, America/New_York).
 - **Multi-Event RSVP Form**: Intuitive multi-event selection, guest count, dietary requests, warm wishes, and client-side storage.
 - **Calendar Integration**: One-click Google Calendar add and RFC-5545 Apple / Outlook (.ics) calendar file generation for all 6 events.
-- **Venue Directions**: Google Maps navigation links for Royal Albert's Palace and Avenel residence.
+- **Venue Directions**: Google Maps navigation links for Royal Albert's Palace, The Club House (Somerset), and Avenel residence.
 - **Wedding Nadaswaram Audio**: Traditional instrumental nadaswaram player with play/pause controls.
 
 ## Development & Deployment

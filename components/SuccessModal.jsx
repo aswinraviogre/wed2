@@ -9,22 +9,37 @@ export function SuccessModal({ isOpen, onClose, submissionData }) {
   const { rsvpConfirmation, couple } = weddingConfig;
 
   useEffect(() => {
-    if (isOpen) {
-      try {
-        confetti({
-          particleCount: 90,
-          spread: 80,
-          origin: { y: 0.6 },
-          colors: ['#C9922F', '#7B1F2B', '#FFCF5C', '#1F6B4A', '#FFF6D8'],
-        });
-      } catch (err) {}
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+
+    try {
+      confetti({
+        particleCount: 90,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#C9922F', '#7B1F2B', '#FFCF5C', '#1F6B4A', '#FFF6D8'],
+      });
+    } catch (err) {}
+
+    const handleEscape = (e) => {
+      if (e.key === 'Escape' && onClose) {
+        onClose();
+      }
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-maroon-night/85 backdrop-blur-md animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-maroon-night/85 backdrop-blur-md animate-fade-in"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && onClose) {
+          onClose();
+        }
+      }}
+    >
       <div
         className="relative w-full max-w-lg paper-cut-card bg-paper rounded-3xl p-8 sm:p-12 text-center border-2 border-brass shadow-2xl text-ink"
         role="dialog"

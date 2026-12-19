@@ -67,18 +67,19 @@
     0 30px 65px -12px rgba(15, 3, 5, 0.95),
     0 0 0 1.5px rgba(201, 146, 47, 0.65),
     0 0 45px rgba(201, 146, 47, 0.28);
-  transform: translateY(-2px);
 }
 
 /* Traditional temple gold shimmer text */
 .text-gold-gradient {
   background: linear-gradient(135deg, #FFE8A3 0%, #C9922F 45%, #E8BD6D 70%, #7D5117 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-brass-gradient {
   background: linear-gradient(135deg, #FFCF5C 0%, #C9922F 50%, #996515 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -169,6 +170,7 @@
 
 .text-royal-title {
   background: linear-gradient(135deg, #FFFDF0 0%, #FFDF88 40%, #D4A034 85%, #9E6B15 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 24px rgba(201, 146, 47, 0.45));

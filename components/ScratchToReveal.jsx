@@ -25,8 +25,10 @@ export function ScratchToReveal() {
   const isScratchingRef = useRef(false);
   const lastPointRef = useRef(null);
   const isRevealedRef = useRef(false);
+  const hasScratchedRef = useRef(false);
   const hasConfettiFiredRef = useRef(false);
   const lastCheckTimeRef = useRef(0);
+  const lastContainerSizeRef = useRef({ width: 0, height: 0 });
 
   const { couple, events } = weddingConfig;
   const weddingEvent = events.find((e) => e.id === 'wedding') || events[4];
@@ -103,6 +105,7 @@ export function ScratchToReveal() {
     // Center calculations
     const centerX = w / 2;
     const centerY = h / 2;
+    const maxTextWidth = Math.max(120, w - 48);
 
     // 3. Top Auspicious Inscription
     ctx.textAlign = 'center';
@@ -110,7 +113,7 @@ export function ScratchToReveal() {
     ctx.font = '600 11px "Cinzel", Georgia, serif';
     ctx.fillStyle = '#FFD77D';
     ctx.letterSpacing = '2px';
-    ctx.fillText('॥ SRI GANESHAYA NAMAHA • SHUBH VIVAH ॥', centerX, 36);
+    ctx.fillText('॥ SRI GANESHAYA NAMAHA • SHUBH VIVAH ॥', centerX, 36, maxTextWidth);
 
     // 4. Center Monogram Crest
     const crestRadius = Math.min(38, Math.max(30, h * 0.08));
@@ -144,22 +147,22 @@ export function ScratchToReveal() {
     ctx.fillStyle = '#FFFDF0';
     ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
     ctx.shadowBlur = 8;
-    ctx.fillText('✨ SCRATCH TO REVEAL ✨', centerX, centerY + 18);
+    ctx.fillText('✨ SCRATCH TO REVEAL ✨', centerX, centerY + 18, maxTextWidth);
 
     ctx.font = '600 12px "Karla", sans-serif';
     ctx.fillStyle = '#FFD77D';
     ctx.shadowBlur = 4;
-    ctx.fillText('Main Wedding Date & Couple Photo', centerX, centerY + 42);
+    ctx.fillText('Main Wedding Date & Couple Photo', centerX, centerY + 42, maxTextWidth);
 
     ctx.font = 'italic 11px Georgia, serif';
     ctx.fillStyle = '#FFF6D8';
     ctx.shadowBlur = 0;
-    ctx.fillText('(Rub quickly with finger or mouse to scratch)', centerX, centerY + 64);
+    ctx.fillText('(Rub quickly with finger or mouse to scratch)', centerX, centerY + 64, maxTextWidth);
 
     // 6. Bottom Auspicious Couple Banner
     ctx.font = 'bold 12px "Cinzel", Georgia, serif';
     ctx.fillStyle = 'rgba(255, 215, 125, 0.8)';
-    ctx.fillText('Satish Reddy  weds  Alekhya', centerX, h - 32);
+    ctx.fillText('Satish Reddy  weds  Alekhya', centerX, h - 32, maxTextWidth);
   }, []);
 
   // Initialize canvas
@@ -170,6 +173,7 @@ export function ScratchToReveal() {
     if (!ctx) return;
 
     isRevealedRef.current = false;
+    hasScratchedRef.current = false;
     hasConfettiFiredRef.current = false;
     setIsRevealed(false);
     setPercentScratched(0);
@@ -183,19 +187,19 @@ export function ScratchToReveal() {
       initCanvas();
     }, 80);
 
-    const handleResize = () => {
-      if (!isRevealedRef.current) {
-        initCanvas();
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    // Observe container size to ensure exact fit
+    // Observe container size to ensure exact fit without resetting active/revealed state
     let observer;
     if (typeof ResizeObserver !== 'undefined' && containerRef.current) {
-      observer = new ResizeObserver(() => {
-        if (!isRevealedRef.current) {
+      observer = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const { width, height } = entry.contentRect;
+        const prev = lastContainerSizeRef.current;
+        if (Math.abs(width - prev.width) < 2 && Math.abs(height - prev.height) < 2) {
+          return;
+        }
+        lastContainerSizeRef.current = { width, height };
+        if (!isRevealedRef.current && !hasScratchedRef.current) {
           initCanvas();
         }
       });
@@ -204,7 +208,6 @@ export function ScratchToReveal() {
 
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('resize', handleResize);
       if (observer) observer.disconnect();
     };
   }, [initCanvas]);
@@ -320,6 +323,7 @@ export function ScratchToReveal() {
       ctx.fill();
     }
 
+    hasScratchedRef.current = true;
     lastPointRef.current = { x, y };
   }, []);
 
@@ -431,7 +435,6 @@ export function ScratchToReveal() {
                 <img
                   src="/images/couple.jpg"
                   alt="Satish Reddy & Alekhya"
-                  onLoad={initCanvas}
                   className="w-full h-56 sm:h-64 md:h-80 object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
 

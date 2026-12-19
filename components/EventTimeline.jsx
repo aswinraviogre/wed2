@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Calendar,
   Clock,
@@ -17,6 +17,29 @@ import { createGoogleCalendarUrl, downloadIcsFile } from '../lib/calendar';
 export function EventTimeline({ onSelectEventRsvp }) {
   const { events, couple } = weddingConfig;
   const [activeCalendarMenu, setActiveCalendarMenu] = useState(null);
+
+  useEffect(() => {
+    if (!activeCalendarMenu) return;
+
+    const handleClickOutside = (e) => {
+      if (!e.target.closest('[data-calendar-dropdown]')) {
+        setActiveCalendarMenu(null);
+      }
+    };
+
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setActiveCalendarMenu(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [activeCalendarMenu]);
 
   const handleRsvpClick = (eventId) => {
     if (onSelectEventRsvp) {
@@ -63,7 +86,7 @@ export function EventTimeline({ onSelectEventRsvp }) {
                 }`}
               >
                 {/* Soft inner radial vignette feathering */}
-                <div className="absolute inset-0 bg-radial from-transparent via-[#180406]/15 to-[#100204]/45 pointer-events-none rounded-3xl" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-transparent via-[#180406]/15 to-[#100204]/45 pointer-events-none rounded-3xl" />
 
                 {/* Main event special header ribbon */}
                 {isMainEvent && (
@@ -82,6 +105,8 @@ export function EventTimeline({ onSelectEventRsvp }) {
                     <img
                       src={event.image}
                       alt={event.title}
+                      width={800}
+                      height={600}
                       loading="lazy"
                       className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                     />
@@ -234,7 +259,7 @@ export function EventTimeline({ onSelectEventRsvp }) {
                       </button>
 
                       {/* 3. Add to Calendar Dropdown */}
-                      <div className="relative inline-block text-left">
+                      <div className="relative inline-block text-left" data-calendar-dropdown>
                         <button
                           type="button"
                           onClick={() => setActiveCalendarMenu(isCalendarOpen ? null : event.id)}

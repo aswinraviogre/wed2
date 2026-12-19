@@ -11,7 +11,7 @@ export function Welcome() {
         {/* Feathered Royal Background Welcome Card */}
         <div className="relative rounded-3xl p-6 sm:p-10 lg:p-12 overflow-hidden bg-gradient-to-br from-[#1C0508]/85 via-[#26080D]/80 to-[#180406]/90 backdrop-blur-md border border-brass/35 shadow-[0_0_50px_15px_rgba(18,3,6,0.65),0_20px_50px_rgba(10,2,4,0.75)] transition-all duration-500">
           {/* Soft inner radial vignette feathering */}
-          <div className="absolute inset-0 bg-radial from-transparent via-[#1A0407]/15 to-[#120204]/50 pointer-events-none rounded-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-transparent via-[#1A0407]/15 to-[#120204]/50 pointer-events-none rounded-3xl" />
 
           {/* Ornamental Indian corner flourishes */}
           <div className="corner-ornament corner-tl" />
@@ -135,7 +135,7 @@ export function Welcome() {
                   Together with their families, <strong>Sandhya &amp; Jeevan Reddy Sadhu</strong> and <strong>Sujatha &amp; Rajagopalacharyulu Thirumala</strong> warmly request the pleasure of your gracious company as our children begin their sacred journey of marriage.
                 </p>
                 <p className="text-[#FFF6D8]/90 leading-relaxed font-light text-sm sm:text-base drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
-                  From traditional pre-wedding ceremonies at our residence in Avenel to the sacred wedding Muhurtham and grand reception at Royal Albert's Palace in Fords, New Jersey, your presence will make our celebrations truly unforgettable.
+                  From traditional pre-wedding ceremonies in Avenel and Somerset to the sacred wedding Muhurtham and grand reception at Royal Albert's Palace in Fords, New Jersey, your presence will make our celebrations truly unforgettable.
                 </p>
               </div>
 
@@ -147,7 +147,7 @@ export function Welcome() {
                 <div className="flex items-center space-x-2 mt-2 text-xs uppercase tracking-widest text-[#FFF6D8]/75">
                   <span>Royal Albert's Palace</span>
                   <span className="text-brass">•</span>
-                  <span>Fords &amp; Avenel</span>
+                  <span>Fords, Somerset &amp; Avenel</span>
                   <span className="text-brass">•</span>
                   <span>New Jersey</span>
                 </div>
